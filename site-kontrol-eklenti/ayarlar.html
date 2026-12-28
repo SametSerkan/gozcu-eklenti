@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>Gözcü – Ayarlar</title>
+  <link rel="icon" href="simgeler/simge32.png">
+  <link rel="stylesheet" href="stil.css">
+  <style>
+    body { padding: 32px 16px 60px; }
+    main { max-width: 760px; margin: 0 auto; }
+    header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+    header img { width: 40px; height: 40px; }
+    header h1 { margin: 0; font-size: 22px; }
+    section { background: var(--kart); border-radius: 14px; padding: 18px 20px; margin-top: 16px; box-shadow: var(--golge); }
+    section h2 { margin: 0 0 4px; font-size: 16px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    th, td { text-align: left; padding: 8px 6px; border-top: 1px solid var(--cizgi); vertical-align: top; }
+    th { font-size: 12px; color: var(--soluk); font-weight: 600; border-top: none; }
+    td.sayi { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .hata { color: var(--kirmizi); font-size: 12px; word-break: break-word; }
+    label.secenek { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; cursor: pointer; }
+    label.secenek input { margin-top: 3px; }
+    textarea { min-height: 140px; font-family: Consolas, monospace; font-size: 13px; resize: vertical; }
+    .sag { display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; align-items: center; }
+    .bilgi { background: var(--yesil-zemin); border-radius: 12px; padding: 14px 18px; }
+    .alan-baslik { display: block; font-weight: 600; margin: 14px 0 2px; }
+    section input[type=password], section input[type=text] { margin-top: 6px; font-family: Consolas, monospace; }
+    a { color: var(--vurgu); }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="simgeler/simge128.png" alt="">
+    <div>
+      <h1>Gözcü</h1>
+      <div class="soluk kucuk">Ayarlar ve liste durumu</div>
+    </div>
+  </header>
+
+  <div class="bilgi gizli" id="ilkKurulum">
+    <strong>Kurulum tamam.</strong> Tehdit listeleri şimdi arka planda indiriliyor; bu bir iki dakika sürebilir.
+    Bundan sonra girdiğiniz her site otomatik kontrol edilir. Araç çubuğundaki simgeyi sabitlemek için
+    tarayıcının yapboz (uzantılar) simgesine tıklayıp raptiyeye basın.
+  </div>
+
+  <section>
+    <h2>Tehdit listeleri</h2>
+    <div class="soluk kucuk">Listeler günde bir kez kendiliğinden güncellenir. Kapattığınız listeye bakılmaz.</div>
+    <table>
+      <thead><tr><th></th><th>Liste</th><th>Kayıt</th><th>Son güncelleme</th></tr></thead>
+      <tbody id="listeTablosu"></tbody>
+    </table>
+    <div class="sag">
+      <span class="kucuk soluk" id="guncelleDurum"></span>
+      <button class="ana" id="guncelleBtn">Şimdi güncelle</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Kendi Listem</h2>
+    <div class="soluk kucuk">Zararlı saydığınız adresleri her satıra bir tane yazın. Alt alan adları da engellenir
+      (kotu.com yazarsanız giris.kotu.com da engellenir). Deneme için <code>test-zararli-site.com</code> ekleyebilirsiniz.</div>
+    <textarea id="ozelListe" spellcheck="false" placeholder="ornek-zararli-site.com"></textarea>
+    <div class="sag">
+      <span class="kucuk soluk" id="ozelDurum"></span>
+      <button class="ana" id="ozelKaydetBtn">Kaydet</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Güvendiğim siteler</h2>
+    <div class="soluk kucuk">Buradaki adresler için "Şüpheli" uyarısı verilmez. Her satıra bir tane yazın.
+      Bir adres tehdit listesine girerse yine engellenir.</div>
+    <textarea id="guvenListe" spellcheck="false" placeholder="ornek.com"></textarea>
+    <div class="sag">
+      <span class="kucuk soluk" id="guvenDurum"></span>
+      <button class="ana" id="guvenKaydetBtn">Kaydet</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Google Safe Browsing ve VirusTotal <span class="soluk kucuk">(isteğe bağlı)</span></h2>
+    <div class="soluk kucuk">İkisi de ücretsizdir. Anahtar girerseniz simge panelini açtığınızda ya da sağ tıkla
+      kontrol ettiğinizde bu servislere de sorulur (her gezinmede değil). Bu sırada kontrol edilen adres ilgili servise gönderilir.</div>
+
+    <label class="alan-baslik" for="sbAnahtar">Google Safe Browsing API anahtarı</label>
+    <div class="soluk kucuk">Google Cloud Console'da bir proje açın, “Safe Browsing API”yi etkinleştirin ve
+      Kimlik Bilgileri bölümünden API anahtarı oluşturun.
+      <a href="https://console.cloud.google.com/apis/library/safebrowsing.googleapis.com" target="_blank">Anahtar al ↗</a></div>
+    <input type="password" id="sbAnahtar" autocomplete="off" spellcheck="false" placeholder="AIza…">
+
+    <label class="alan-baslik" for="vtAnahtar">VirusTotal API anahtarı</label>
+    <div class="soluk kucuk">virustotal.com'da ücretsiz hesap açın; anahtar profil menüsündeki “API key” sayfasındadır.
+      Ücretsiz anahtar dakikada 4, günde 500 sorguyla sınırlıdır; sonuçlar 12 saat saklanır.
+      <a href="https://www.virustotal.com/gui/my-apikey" target="_blank">Anahtar al ↗</a></div>
+    <input type="password" id="vtAnahtar" autocomplete="off" spellcheck="false">
+
+    <label class="secenek" style="padding-bottom:0"><input type="checkbox" id="anahtarGoster"><span>Anahtarları göster</span></label>
+    <div class="kucuk" id="apiSonuc" style="white-space:pre-line;margin-top:6px"></div>
+    <div class="sag">
+      <button id="apiTestBtn">Test et</button>
+      <button class="ana" id="apiKaydetBtn">Kaydet</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Davranış</h2>
+    <label class="secenek">
+      <input type="checkbox" id="supheliUyari">
+      <span><strong>Şüpheli sitelerde de uyarı sayfası göster</strong><br>
+        <span class="soluk kucuk">Kapalıyken şüpheli siteler (taklit adres vb.) yalnızca simgede sarı "!" ile işaretlenir.
+          Açarsanız bu siteler de açılmadan önce uyarı sayfası gösterilir.</span></span>
+    </label>
+    <label class="secenek">
+      <input type="checkbox" id="yasKontrolu">
+      <span><strong>Alan adı yaşını sorgula</strong><br>
+        <span class="soluk kucuk">Simge panelini açtığınızda sitenin kayıt tarihi rdap.org üzerinden sorgulanır.
+          Bu sırada yalnızca alan adı (ör. ornek.com) gönderilir. .tr uzantılarda bilgi bulunamayabilir.</span></span>
+    </label>
+    <label class="secenek">
+      <input type="checkbox" id="sifreUyari">
+      <span><strong>Şifre uyarısı</strong><br>
+        <span class="soluk kucuk">Şüpheli ya da tehlikeli bir sitede şifre alanı varsa sayfanın üstünde uyarı çıkar.</span></span>
+    </label>
+    <label class="secenek">
+      <input type="checkbox" id="linkIsaretle">
+      <span><strong>Sayfadaki riskli linkleri işaretle</strong><br>
+        <span class="soluk kucuk">Linkin yanına ⚠ konur. Kontrol tarayıcınızın içinde yapılır; kısa linkler burada çözülmez.</span></span>
+    </label>
+    <label class="secenek">
+      <input type="checkbox" id="indirmeUyari">
+      <span><strong>İndirme uyarısı</strong><br>
+        <span class="soluk kucuk">Tehlikeli siteden indirme duraklatılır ve size sorulur.</span></span>
+    </label>
+    <div class="kucuk"><a href="istatistik.html" target="_blank">Özet sayfasını aç ↗</a></div>
+    <div class="sag">
+      <span class="kucuk soluk" id="izinDurum"></span>
+      <button id="izinTemizleBtn">"Yine de devam et" izinlerini sıfırla</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Gizlilik</h2>
+    <div class="soluk kucuk">Gezinirken yapılan kontroller tamamen tarayıcınızın içinde yapılır; gezdiğiniz siteler
+      hiçbir sunucuya gönderilmez. Eklenti listeleri indirmek için liste sağlayıcılarına bağlanır. Simge panelinde
+      ya da sağ tıkla bir adresi kontrol ettiğinizde: alan adı yaşı için (açıksa) rdap.org'a, anahtar girdiyseniz
+      Google Safe Browsing ve VirusTotal'a sorulur. Kısa linkler (bit.ly vb.) yalnızca kısaltma servisine
+      bağlanılarak çözülür; gittiği siteye bağlanılmaz. Şifre uyarısı ve link işaretleme için eklenti
+      açtığınız sayfalarda çalışır; şifrenizi ya da sayfa içeriğini okuyup bir yere göndermez. Özet sayfasındaki
+      kayıtlar yalnızca bu bilgisayarda tutulur.</div>
+  </section>
+</main>
+<script type="module" src="ayarlar.js"></script>
+</body>
+</html>

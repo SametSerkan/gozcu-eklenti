@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>Uyarı: Tehlikeli site</title>
+  <link rel="icon" href="simgeler/simge32.png">
+  <link rel="stylesheet" href="stil.css">
+  <style>
+    body { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+    body.tehlikeli { background: #8e1b1b; }
+    body.supheli { background: #6b4e00; }
+    main {
+      max-width: 620px; width: 100%;
+      background: var(--kart); border-radius: 16px; padding: 32px 36px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, .35);
+    }
+    .ust { display: flex; align-items: center; gap: 14px; }
+    .buyuk-simge {
+      width: 56px; height: 56px; border-radius: 50%; flex: none;
+      display: grid; place-items: center; color: #fff; font-size: 28px; font-weight: 700;
+      background: var(--kirmizi);
+    }
+    body.supheli .buyuk-simge { background: #e0a100; }
+    h1 { margin: 0; font-size: 24px; }
+    .adres {
+      margin: 18px 0 6px; padding: 10px 12px; border-radius: 8px;
+      background: var(--gri-zemin); font-family: Consolas, monospace; word-break: break-all;
+    }
+    .eylemler { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 24px; }
+    .eylemler .ana { padding: 10px 18px; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="ust">
+      <div class="buyuk-simge" id="simge">✖</div>
+      <div>
+        <h1 id="baslik">Bu site tehlikeli olabilir</h1>
+        <div class="soluk" id="altBaslik">Gözcü bu sayfayı açmadan durdurdu.</div>
+      </div>
+    </div>
+
+    <div class="adres" id="adres"></div>
+    <div class="kucuk soluk" id="gorunen"></div>
+
+    <dl class="ayrinti">
+      <dt>Neden?</dt>
+      <dd id="neden"></dd>
+      <dt>Ne yapmalısınız?</dt>
+      <dd>Bu siteye şifre, kart, T.C. kimlik numarası veya başka kişisel bilgi girmeyin.
+        Bir mesajdaki bağlantıyla geldiyseniz, kurumun resmi uygulamasını ya da adresini
+        kendiniz yazarak kullanın.</dd>
+    </dl>
+
+    <div class="eylemler">
+      <button class="ana" id="donBtn">Güvenli yere dön</button>
+      <button class="gizli" id="guvenBtn">Bu siteye güveniyorum</button>
+      <button class="tehlike" id="devamBtn">Riski anlıyorum, yine de devam et</button>
+    </div>
+  </main>
+  <script type="module" src="uyari.js"></script>
+</body>
+</html>

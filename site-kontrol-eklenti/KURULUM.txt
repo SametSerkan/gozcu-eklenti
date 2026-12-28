@@ -1,0 +1,59 @@
+GÖZCÜ – TARAYICI EKLENTİSİ
+==========================================
+
+KURULUM (Chrome)
+1. Bu klasörü (site-kontrol-eklenti) kalıcı bir yere koyun, örneğin Belgeler.
+   Eklenti bu klasörden çalışır; klasörü silerseniz eklenti de çalışmaz.
+2. Adres çubuğuna  chrome://extensions  yazıp Enter'a basın.
+3. Sağ üstteki "Geliştirici modu" anahtarını açın.
+4. "Paketlenmemiş öğe yükle" düğmesine tıklayıp bu klasörü seçin.
+5. Açılan ayarlar sayfasında listelerin indirilmesini bekleyin (1-2 dakika).
+6. Araç çubuğundaki yapboz simgesine tıklayıp "Gözcü"nün
+   yanındaki raptiyeye basın; kalkan simgesi hep görünür olur.
+
+KURULUM (Edge)
+Aynı adımlar; 2. adımda  edge://extensions  yazın. "Geliştirici modu" sol alttadır.
+
+KULLANIM
+- Girdiğiniz her site otomatik kontrol edilir.
+- Zararlı sitede sayfa açılmadan kırmızı uyarı sayfası çıkar.
+- Uyarı alan bir siteye güveniyorsanız "Bu siteye güveniyorum" deyin.
+- Riskli sitede şifre alanı varsa sayfanın üstünde uyarı çıkar.
+- Sayfalardaki riskli linklerin yanına ⚠ konur.
+- Tehlikeli siteden indirme duraklatılır ve size sorulur.
+- Kalkan simgesi > Özet: engellenen site ve uyarı sayıları.
+- QR koda sağ tıklayıp "QR kodu kontrol et" deyin; kodun gittiği adres,
+  siteye girilmeden kontrol edilir (QR okuma: jsQR, Apache 2.0).
+- Güncellemeden sonra açık sekmeleri bir kez yenileyin (F5).
+- Her sonuçta 0-100 arası risk puanı gösterilir (listede kayıtlı: 90-100,
+  yalnızca uyarı: en fazla 89, bulgu yok: 0).
+- Şüpheli sitede (taklit adres vb.) kalkan simgesinde sarı "!" görünür.
+- Kalkan simgesine tıklayınca o sitenin ayrıntıları açılır; buradan başka bir
+  adresi de elle kontrol edebilirsiniz.
+- Bir bağlantıya sağ tıklayıp "Bu bağlantıyı kontrol et" diyerek siteye
+  girmeden kontrol edebilirsiniz. Bir metindeki adresi seçip sağ tıklamak da olur.
+- Şüpheli bir SMS / e-posta metnini kalkan simgesine tıklayıp kutuya olduğu
+  gibi yapıştırın: içindeki bütün linkler ayıklanıp tek tek kontrol edilir.
+  Metni web sayfasında seçip sağ tık > "Seçili metindeki linkleri kontrol et"
+  de aynı işi yapar.
+- bit.ly gibi kısa linklerin gittiği gerçek adres, siteye girilmeden bulunur.
+  Kısa linke tıklarsanız da yönlendirme sonrası varılan site kontrol edilir.
+- Ayarlar: kalkan simgesi > Ayarlar. Buradan listeleri açıp kapatabilir,
+  "Kendi Listem"e adres ekleyebilir, Google Safe Browsing ve VirusTotal
+  anahtarlarınızı girebilirsiniz (isteğe bağlı, ücretsiz; "Test et" ile
+  doğru çalışıp çalışmadığını görebilirsiniz).
+
+DENEME
+Ayarlar > Kendi Listem kutusuna  test-zararli-site.com  yazıp Kaydet'e basın,
+sonra adres çubuğuna  test-zararli-site.com  yazın. Uyarı sayfası çıkmalı.
+(Sitenin gerçekten var olması gerekmez; uyarı sayfa açılmadan gelir.)
+
+GÜNCELLEME
+Eklentinin yeni sürümünü aldığınızda klasördeki dosyaları yenileriyle değiştirin
+(klasörün yeri aynı kalsın) ve
+chrome://extensions sayfasında eklentinin üzerindeki yenile (↻) simgesine basın.
+Ayarlarınız ve Kendi Listem korunur.
+
+NOT
+Chrome, Geliştirici modundaki eklentiler için zaman zaman uyarı gösterebilir;
+kendi yüklediğiniz bu eklenti için bu normaldir.

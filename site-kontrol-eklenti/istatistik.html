@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>Gözcü – Özet</title>
+  <link rel="icon" href="simgeler/simge32.png">
+  <link rel="stylesheet" href="stil.css">
+  <style>
+    body { padding: 32px 16px 60px; }
+    main { max-width: 760px; margin: 0 auto; }
+    header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+    header img { width: 40px; height: 40px; }
+    h1 { margin: 0; font-size: 22px; }
+    section { background: var(--kart); border-radius: 14px; padding: 18px 20px; margin-top: 16px; box-shadow: var(--golge); }
+    h2 { margin: 0 0 8px; font-size: 16px; }
+    .kutular { display: flex; gap: 12px; flex-wrap: wrap; }
+    .kutular section { flex: 1; min-width: 180px; text-align: center; }
+    .sayi { font-size: 34px; font-weight: 700; }
+    table { width: 100%; border-collapse: collapse; }
+    td { padding: 7px 6px; border-top: 1px solid var(--cizgi); vertical-align: top; word-break: break-all; }
+    .sag { display: flex; justify-content: flex-end; margin-top: 12px; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="simgeler/simge128.png" alt="">
+    <div>
+      <h1>Koruma özeti</h1>
+      <div class="soluk kucuk">Bu ay. Kayıtlar yalnızca bu bilgisayarda tutulur.</div>
+    </div>
+  </header>
+
+  <div class="kutular">
+    <section><div class="sayi" id="engel">0</div><div class="soluk">engellenen sayfa</div></section>
+    <section><div class="sayi" id="sifre">0</div><div class="soluk">şifre uyarısı</div></section>
+    <section><div class="sayi" id="indirme">0</div><div class="soluk">indirme uyarısı</div></section>
+  </div>
+
+  <section>
+    <h2>Son olaylar</h2>
+    <div class="soluk kucuk" id="bos">Henüz kayıt yok.</div>
+    <table><tbody id="olaylar"></tbody></table>
+    <div class="sag"><button id="sifirlaBtn">Kayıtları sil</button></div>
+  </section>
+</main>
+<script type="module" src="istatistik.js"></script>
+</body>
+</html>

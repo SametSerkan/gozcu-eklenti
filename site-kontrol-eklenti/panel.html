@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>Gözcü</title>
+  <link rel="stylesheet" href="stil.css">
+  <style>
+    body { width: 390px; min-height: 200px; padding: 14px; }
+    body.pencere { width: auto; max-width: 560px; margin: 0 auto; }
+    header { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+    header img { width: 20px; height: 20px; }
+    header strong { font-size: 14px; flex: 1; }
+    .kart { background: var(--kart); border-radius: 12px; padding: 12px 14px; margin-top: 10px; box-shadow: var(--golge); }
+    .eylemler { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+    textarea#adres { min-height: 60px; height: 60px; line-height: 20px; resize: none; display: block; }
+    textarea#adres.genis { height: 110px; }
+    .giris-alt { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px; }
+    footer { margin-top: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    footer button { padding: 4px 10px; font-size: 12px; }
+    #bos { padding: 18px 4px; text-align: center; }
+    .geri { border: none; background: none; color: var(--vurgu); padding: 0; margin-bottom: 8px; font-size: 13px; }
+    .zincir { word-break: break-all; font-size: 12px; }
+    .zincir .ok { color: var(--soluk); padding: 0 4px; }
+    /* Çoklu link listesi */
+    #liste ul { list-style: none; margin: 0; padding: 0; }
+    #liste li {
+      display: flex; align-items: center; gap: 10px; padding: 9px 4px;
+      border-top: 1px solid var(--cizgi); cursor: pointer;
+    }
+    #liste li:first-child { border-top: none; }
+    #liste li:hover { background: var(--gri-zemin); border-radius: 8px; }
+    #liste .rozet {
+      flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center;
+      color: #fff; font-size: 12px; font-weight: 700; background: var(--soluk);
+    }
+    #liste .rozet.guvenli { background: var(--yesil); }
+    #liste .rozet.supheli { background: #e0a100; }
+    #liste .rozet.tehlikeli { background: var(--kirmizi); }
+    #liste .metin { flex: 1; min-width: 0; }
+    #liste .adres { word-break: break-all; font-weight: 500; }
+    #liste .neden { font-size: 12px; color: var(--soluk); }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="simgeler/simge32.png" alt="">
+    <strong>Gözcü</strong>
+  </header>
+
+  <div id="bos" class="soluk gizli">Bu sekmede kontrol edilecek bir site yok.<br>
+    Aşağıya bir adres ya da şüpheli bir SMS / e-posta metni yapıştırabilirsiniz.</div>
+
+  <!-- Çoklu link sonucu -->
+  <section id="liste" class="kart gizli">
+    <div class="kucuk soluk" id="listeBaslik" style="margin-bottom:6px"></div>
+    <ul id="listeOgeler"></ul>
+  </section>
+
+  <!-- Tek site ayrıntısı -->
+  <section id="sonuc" class="gizli">
+    <button class="geri gizli" id="geriBtn">← Linklere dön</button>
+    <div id="durum" class="durum">
+      <div class="simge" id="durumSimge"></div>
+      <div style="min-width:0">
+        <h2 id="durumBaslik"></h2>
+        <div class="kucuk" id="durumPuan"></div>
+        <div class="host" id="durumHost"></div>
+        <div class="kucuk soluk" id="durumGorunen"></div>
+      </div>
+    </div>
+
+    <div class="kart">
+      <dl class="ayrinti">
+        <dt id="kisaBaslik" class="gizli">Kısa link</dt>
+        <dd id="kisaLink" class="gizli"></dd>
+        <dt>Tehdit listeleri</dt>
+        <dd id="listeler"></dd>
+        <dt id="uyariBaslik" class="gizli">Uyarılar</dt>
+        <dd id="uyarilar" class="gizli"></dd>
+        <dt id="sbBaslik" class="gizli">Google Safe Browsing</dt>
+        <dd id="sb" class="gizli"></dd>
+        <dt id="vtBaslik" class="gizli">VirusTotal</dt>
+        <dd id="vt" class="gizli"></dd>
+        <dt>Alan adı yaşı</dt>
+        <dd id="yas" class="soluk">Sorgulanıyor…</dd>
+      </dl>
+      <p class="kucuk soluk" id="tavsiye" style="margin:10px 0 0"></p>
+      <div class="eylemler">
+        <button id="guvenBtn" class="gizli"></button>
+        <button id="ozelBtn"></button>
+        <button id="kopyalaBtn">Adresi kopyala</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="kart">
+    <textarea id="adres" spellcheck="false"
+      placeholder="Site, bağlantı ya da SMS / e-posta metni yapıştırın…"></textarea>
+    <div class="giris-alt">
+      <span class="kucuk soluk" id="girisBilgi">Kısa linklerin gittiği yer siteye girmeden bulunur.</span>
+      <button class="ana" id="kontrolBtn">Kontrol</button>
+    </div>
+  </div>
+
+  <footer>
+    <span class="kucuk soluk" id="listeDurumu">…</span>
+    <span>
+      <button id="guncelleBtn" title="Listeleri şimdi güncelle">Güncelle</button>
+      <button id="ozetBtn">Özet</button>
+      <button id="ayarlarBtn">Ayarlar</button>
+    </span>
+  </footer>
+
+  <script type="module" src="panel.js"></script>
+</body>
+</html>

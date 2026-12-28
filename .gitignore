@@ -1,0 +1,9 @@
+yedek-*/
+claude-arsiv/
+*.zip
+*.crx
+*.pem
+*.log
+.env
+Thumbs.db
+desktop.ini
