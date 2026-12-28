@@ -81,6 +81,10 @@ Ayrıntılar: [GIZLILIK.md](GIZLILIK.md)
 
 Listeler her kullanıcının kendi tarayıcısı tarafından sağlayıcıdan indirilir; bu depoda liste verisi yoktur. Her sağlayıcının kendi kullanım şartları geçerlidir.
 
+## Lisans
+
+Bu projenin kodu [MIT lisansı](LICENSE) ile paylaşılır. `jsQR.js` kendi lisansına ([Apache 2.0](site-kontrol-eklenti/jsQR-LICENSE.txt)) tabidir. Tehdit listeleri ve API servisleri bu lisansın kapsamında değildir; sağlayıcıların şartları geçerlidir.
+
 ## İndirme uyarısı
 
 Eklentiyi yalnızca bu depodan indirin. Başka yerden indirilen kopyalar değiştirilmiş olabilir.
